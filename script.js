@@ -2,7 +2,7 @@
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const P=window.PORTFOLIO, root=document.documentElement, reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const asset=s=>'assets/'+encodeURIComponent(s); const number=i=>String(i+1).padStart(2,'0');
+const asset=s=>''+encodeURIComponent(s); const number=i=>String(i+1).padStart(2,'0');
 root.classList.add('js');
 const theme=$('#theme'); function themeUI(){const dark=root.dataset.theme==='dark';theme.textContent=dark?'☀':'☾';theme.setAttribute('aria-label',`Switch to ${dark?'light':'dark'} mode`);$('meta[name=theme-color]').content=dark?'#080b12':'#f7fbff';}themeUI();theme.addEventListener('click',()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('ah-theme',root.dataset.theme)}catch(e){}themeUI();if(reduced)drawWave(0)});
 const menu=$('#menu'),nav=$('#navlinks');function closeMenu(){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation');nav.classList.remove('open')}menu.addEventListener('click',()=>{if(menu.getAttribute('aria-expanded')==='true')closeMenu();else{menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Close navigation');nav.classList.add('open')}});$$('nav a').forEach(a=>a.addEventListener('click',closeMenu));document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
